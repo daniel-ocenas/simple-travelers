@@ -115,12 +115,12 @@ export const WEDDING = {
     'no predsa tenká obáločka.',
   ],
   accommodation:
-    'Ak chcete prespať, dajte nám vedieť pri potvrdení účasti — radi pomôžeme s ubytovaním v okolí Habovky.',
+    'Ak chcete prespať, dajte nám vedieť pri potvrdení účasti, radi pomôžeme s ubytovaním v okolí Habovky.',
   rsvp: {
     deadlineLabel: '1. mája 2027',
     contacts: [
-      { name: 'Lívia', phone: '+421 900 000 000' },
-      { name: 'Daniel', phone: '+421 900 000 000' },
+      { name: 'Lívia', phone: '+421 917 488 994' },
+      { name: 'Daniel', phone: '+421 915 358 175' },
     ] satisfies WeddingContact[],
   },
 };
