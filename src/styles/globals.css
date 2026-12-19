@@ -16,6 +16,34 @@
 
   --color-dividerShadow-light: #f7f7f7;
   --color-dividerShadow-dark: #1f2028;
+
+  --color-wedding-paper: #f4f1ea;
+  --color-wedding-paper-dark: #e7e2d8;
+  --color-wedding-ink: #1b2233;
+  --color-wedding-muted: #6b6457;
+  --color-wedding-line: #d9d3c6;
+  --color-wedding-stone: #a8a6a2;
+  --color-wedding-taupe: #b89c83;
+  --color-wedding-sand: #c8a98c;
+  --color-wedding-mist: #edf1f5;
+  --color-wedding-sun: #f2c98a;
+  --color-wedding-peach: #f2b27e;
+  --color-wedding-mustard: #e9c84f;
+  --color-wedding-burgundy: #7a1c2e;
+  --color-wedding-sky: #9db4d3;
+  --color-wedding-navy: #1b2233;
+  --color-wedding-olive: #8e8e5c;
+
+  --animate-wedding-sunset: wedding-sunset 2.4s ease-out both;
+
+  @keyframes wedding-sunset {
+    from {
+      transform: translateY(-140px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
 }
 
 /*

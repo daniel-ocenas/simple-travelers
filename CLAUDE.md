@@ -79,6 +79,7 @@ This file is the **single source of truth** for AI sessions.
 | `/videos` | `src/app/videos/page.tsx` | Server | Video gallery |
 | `/pdf-export` | `src/app/pdf-export/page.tsx` | Server | PDF export view |
 | `/cache` | `src/app/cache/page.tsx` | Server | Cache utility page |
+| `/svadba` | `src/app/(wedding)/svadba/page.tsx` | Server | Wedding invitation (own `(wedding)` layout — no site header/footer, Cormorant + Pinyon fonts, `noindex`). Content lives in `src/data/wedding.ts`. |
 | `/admin` | `src/app/(admin)/admin/page.tsx` | Server (dynamic) | Admin dashboard (auth-gated by `(admin)/layout.tsx`) |
 | `/admin/login` | `src/app/(admin)/admin/login/page.tsx` | Client form | Editor password login (`loginAction`) |
 | `/admin/articles` | `src/app/(admin)/admin/articles/page.tsx` | Server (dynamic) | Article list (`ArticlesTable`) |
@@ -122,6 +123,7 @@ Server vs Client: routes are server components by default. Reach for `'use clien
 | `Gallery` | [`src/components/gallery/gallery.tsx`](src/components/gallery/gallery.tsx) | Photo gallery layout |
 | `Videos` | [`src/components/video/videos.tsx`](src/components/video/videos.tsx) | Video listing |
 | `InstagramGrid` | [`src/components/instagram-grid/instagram-grid.tsx`](src/components/instagram-grid/instagram-grid.tsx) | Recent Instagram posts grid |
+| `Wedding*` (set) | [`src/components/wedding/`](src/components/wedding/) | Wedding invitation sections — `MountainHero` (SVG silhouettes traced from the printed card + sunset sun animation), `Countdown` (client), `ProgramTimeline`, `VenueMap`, `ColorPalette`, `GiftsCard`, `RsvpContacts`, `WeddingSection` |
 | `About` (set) | [`src/components/about/`](src/components/about/) | About page sections |
 
 ---
@@ -242,6 +244,7 @@ Vercel auto-deploys `main`. There is no separate staging env.
 | Editing Mongo data directly (outside the app) doesn't surface | Two caches sit in front of reads: (1) the `services/posts` module-level memo (lives for the serverless-instance / dev-server lifetime), and (2) Next's full static render of `/` and `/blog` (no `force-dynamic`). A manual Mongo insert/delete bypasses both `invalidateArticlesCache()` AND `revalidatePath`, so it only appears after a redeploy/rebuild. Mutate through the admin UI (`saveArticleAction`/`deleteArticleAction`) — they invalidate the memo and revalidate the paths. |
 | Article create vs edit go through the same `ArticleEditor` | `mode="create"` renders a blank `emptyArticle()`; the form posts `slug` (editable) + `originalSlug` (hidden). `saveArticleAction` treats empty `originalSlug` as create, validates slug format/uniqueness, and redirects to `/admin/articles/<slug>` on create or rename. |
 | Editing a Mongo article must NOT re-insert | `services/posts` reads with `{ _id: 0 }`, so loaded articles carry no `_id`. The save path therefore branches: creates → `createArticle`, edits → `updateArticle(originalSlug, …)` (matches on the existing slug, never writes `_id`). Routing an edit through `createArticle` mints a fresh `_id` and inserts a dup → `E11000 … slug_1`. |
+| Font utilities from `next/font` variables | Register them in `tailwind.config.js` `fontFamily` (like `nunito`, `wedding-serif`). A `--font-*` entry in the CSS `@theme` block is not emitted as a utility while the JS config defines `fontFamily`. |
 | `pages/api/revalidate.ts` is the only Pages-Router file | When adding new API endpoints, prefer App Router route handlers (`src/app/<route>/route.ts`). Don't add to `src/pages/api/`. |
 | Rate limiter is in-memory (per-instance) | `src/lib/rate-limit` counters live in module memory, so on Vercel each serverless instance counts independently — a strong accidental-runaway guard (retry loops, bulk uploads, brute-force bursts) protecting R2 Class-A ops + Vercel invocations, NOT a hard global cap. Guards `/api/upload`, `/api/assets` (GET+DELETE) and the login action. `consume()` is storage-agnostic, so swap to Mongo/Upstash for a true global cap without touching call sites. Limits live in `RATE_LIMITS`. |
 
